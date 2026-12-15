@@ -9,28 +9,49 @@ details:
    mermaid: >-
     sequenceDiagram
         participant BuyerApp as Buyer App
+        participant CARE
         participant SellerApp as Seller App
+        participant CARE_LSP as CARE
         participant LSP as LSP (Logistics Service Provider)
 
-        BuyerApp->>SellerApp: Raise complaint for fulfillment category (/issue)
-        BuyerApp->>SellerApp: Create issue call (/issue)
-        SellerApp->>BuyerApp: Respond with processing action (on_issue)
-        SellerApp->>LSP: Create issue call (issue)
-        LSP->>SellerApp: Respond with processing action (on_issue)
-        LSP->>SellerApp: Needs more information to analyze (on_issue)
-        SellerApp->>BuyerApp: Cascades request for more information (on_issue)
-        BuyerApp->>SellerApp: Provides relevant information (issue)
-        SellerApp->>LSP: Cascades with relevant information (issue)
-        LSP->>SellerApp: Responds with processing action (on_issue)
-        SellerApp->>BuyerApp: Cascades above processing action (on_issue)
-        LSP->>SellerApp: Responds with proposed resolution (on_issue)
-        SellerApp->>BuyerApp: Analyzes and cascades proposed response (on_issue)
-        BuyerApp->>SellerApp: Accepts resolution provided by Seller App (issue)
-        SellerApp->>LSP: Accepts resolution provided by LSP (issue)
-        LSP->>SellerApp: Provides resolution object (on_issue)
-        SellerApp->>BuyerApp: Provides resolution object (on_issue)
-        BuyerApp->>SellerApp: Closes the complaint (issue)
-        SellerApp->>BuyerApp: Closes the issue
+        BuyerApp->>CARE: Raise complaint for fulfillment category (/issue)
+        CARE->>SellerApp:
+        BuyerApp->>CARE: Create issue call (/issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE: Respond with processing action (on_issue)
+        CARE->>BuyerApp:
+        SellerApp->>CARE_LSP: Create issue call (issue)
+        CARE_LSP->>LSP:
+        LSP->>CARE_LSP: Respond with processing action (on_issue)
+        CARE_LSP->>SellerApp:
+        LSP->>CARE_LSP: Needs more information to analyze (on_issue)
+        CARE_LSP->>SellerApp:
+        SellerApp->>CARE: Cascades request for more information (on_issue)
+        CARE->>BuyerApp:
+        BuyerApp->>CARE: Provides relevant information (issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE_LSP: Cascades with relevant information (issue)
+        CARE_LSP->>LSP:
+        LSP->>CARE_LSP: Responds with processing action (on_issue)
+        CARE_LSP->>SellerApp:
+        SellerApp->>CARE: Cascades above processing action (on_issue)
+        CARE->>BuyerApp:
+        LSP->>CARE_LSP: Responds with proposed resolution (on_issue)
+        CARE_LSP->>SellerApp:
+        SellerApp->>CARE: Analyzes and cascades proposed response (on_issue)
+        CARE->>BuyerApp:
+        BuyerApp->>CARE: Accepts resolution provided by Seller App (issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE_LSP: Accepts resolution provided by LSP (issue)
+        CARE_LSP->>LSP:
+        LSP->>CARE_LSP: Provides resolution object (on_issue)
+        CARE_LSP->>SellerApp:
+        SellerApp->>CARE: Provides resolution object (on_issue)
+        CARE->>BuyerApp:
+        BuyerApp->>CARE: Closes the complaint (issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE: Closes the issue
+        CARE->>BuyerApp:
 
 steps:
   - summary: Buyer raises a complaint for FULFILLMENT category; buyer app creates issue call
