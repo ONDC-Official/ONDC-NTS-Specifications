@@ -7,20 +7,33 @@ details:
     sequenceDiagram
       title  Buyer raising a complaint for an item
       participant Buyer App
+      participant CARE
       participant Seller App
 
-      Buyer App->>Seller App: Raise Complaint (issue)
-      Seller App->>Buyer App: Processing Action (on_issue)
-      Seller App->>Buyer App: Request More Information (on_issue)
-      Buyer App->>Seller App: Provide Info (issue)
-      Seller App->>Buyer App: Processing Action (on_issue)
-      Seller App->>Buyer App: Request More Information (Tag Missing Info) (on_issue)
-      Buyer App->>Seller App: Provide Info (issue)
-      Seller App->>Buyer App: Processing Action (on_issue)
-      Seller App->>Buyer App: Provide Resolution Options (on_issue)
-      Buyer App->>Seller App: Accept Resolution (issue)
-      Seller App->>Buyer App: Send Resolution Object (on_issue)
-      Buyer App->>Seller App: Close Complaint (issue)
+      Buyer App->>CARE: Raise Complaint (issue)
+      CARE->>Seller App:
+      Seller App->>CARE: Processing Action (on_issue)
+      CARE->>Buyer App:
+      Seller App->>CARE: Request More Information (on_issue)
+      CARE->>Buyer App:
+      Buyer App->>CARE: Provide Info (issue)
+      CARE->>Seller App:
+      Seller App->>CARE: Processing Action (on_issue)
+      CARE->>Buyer App:
+      Seller App->>CARE: Request More Information (Tag Missing Info) (on_issue)
+      CARE->>Buyer App:
+      Buyer App->>CARE: Provide Info (issue)
+      CARE->>Seller App:
+      Seller App->>CARE: Processing Action (on_issue)
+      CARE->>Buyer App:
+      Seller App->>CARE: Provide Resolution Options (on_issue)
+      CARE->>Buyer App:
+      Buyer App->>CARE: Accept Resolution (issue)
+      CARE->>Seller App:
+      Seller App->>CARE: Send Resolution Object (on_issue)
+      CARE->>Buyer App:
+      Buyer App->>CARE: Close Complaint (issue)
+      CARE->>Seller App:
 
 references: if any
 steps:

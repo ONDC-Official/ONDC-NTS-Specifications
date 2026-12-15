@@ -6,19 +6,31 @@ details:
     mermaid: >-
       sequenceDiagram
         participant SellerApp as Seller App
+        participant CARE
         participant BuyerApp as Buyer App
 
-        SellerApp->>BuyerApp: Raise complaint for policy category (issue)
-        BuyerApp->>SellerApp: Respond with processing action (on_issue)
-        BuyerApp->>SellerApp: Respond with proposed resolution (on_issue)
-        SellerApp->>BuyerApp: Accepts proposed resolution (issue)
-        BuyerApp->>SellerApp: Provides resolution (on_issue)
-        SellerApp->>BuyerApp: Rejects resolution and escalates complaint (issue)
-        BuyerApp->>SellerApp: Respond with processing action (on_issue)
-        BuyerApp->>SellerApp: Respond with proposed resolution (on_issue)
-        SellerApp->>BuyerApp: Accepts resolution (issue)
-        BuyerApp->>SellerApp: Provides resolution (on_issue)
-        SellerApp->>BuyerApp: Closes the complaint (issue)
+        SellerApp->>CARE: Raise complaint for policy category (issue)
+        CARE->>BuyerApp:
+        BuyerApp->>CARE: Respond with processing action (on_issue)
+        CARE->>SellerApp:
+        BuyerApp->>CARE: Respond with proposed resolution (on_issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE: Accepts proposed resolution (issue)
+        CARE->>BuyerApp:
+        BuyerApp->>CARE: Provides resolution (on_issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE: Rejects resolution and escalates complaint (issue)
+        CARE->>BuyerApp:
+        BuyerApp->>CARE: Respond with processing action (on_issue)
+        CARE->>SellerApp:
+        BuyerApp->>CARE: Respond with proposed resolution (on_issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE: Accepts resolution (issue)
+        CARE->>BuyerApp:
+        BuyerApp->>CARE: Provides resolution (on_issue)
+        CARE->>SellerApp:
+        SellerApp->>CARE: Closes the complaint (issue)
+        CARE->>BuyerApp:
 
 
 references: if any

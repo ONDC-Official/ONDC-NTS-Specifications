@@ -72,7 +72,7 @@ paths:
                   $ref: "#/components/schemas/Error"
               required:
                 - context
-                - message
+                # - message
       responses:
         "200":
           description: Acknowledgement of message received

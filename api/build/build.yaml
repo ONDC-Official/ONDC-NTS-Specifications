@@ -72,7 +72,6 @@ paths:
                   $ref: '#/components/schemas/Error'
               required:
                 - context
-                - message
       responses:
         '200':
           description: Acknowledgement of message received
@@ -1149,20 +1148,33 @@ x-flows:
           sequenceDiagram
             title  Buyer raising a complaint for an item
             participant Buyer App
+            participant CARE
             participant Seller App
 
-            Buyer App->>Seller App: Raise Complaint (issue)
-            Seller App->>Buyer App: Processing Action (on_issue)
-            Seller App->>Buyer App: Request More Information (on_issue)
-            Buyer App->>Seller App: Provide Info (issue)
-            Seller App->>Buyer App: Processing Action (on_issue)
-            Seller App->>Buyer App: Request More Information (Tag Missing Info) (on_issue)
-            Buyer App->>Seller App: Provide Info (issue)
-            Seller App->>Buyer App: Processing Action (on_issue)
-            Seller App->>Buyer App: Provide Resolution Options (on_issue)
-            Buyer App->>Seller App: Accept Resolution (issue)
-            Seller App->>Buyer App: Send Resolution Object (on_issue)
-            Buyer App->>Seller App: Close Complaint (issue)
+            Buyer App->>CARE: Raise Complaint (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Processing Action (on_issue)
+            CARE->>Buyer App:
+            Seller App->>CARE: Request More Information (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Provide Info (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Processing Action (on_issue)
+            CARE->>Buyer App:
+            Seller App->>CARE: Request More Information (Tag Missing Info) (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Provide Info (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Processing Action (on_issue)
+            CARE->>Buyer App:
+            Seller App->>CARE: Provide Resolution Options (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Accept Resolution (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Send Resolution Object (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Close Complaint (issue)
+            CARE->>Seller App:
     references: if any
     steps:
       - summary: >-
@@ -3615,19 +3627,31 @@ x-flows:
         mermaid: |-
           sequenceDiagram
             participant SellerApp as Seller App
+            participant CARE
             participant BuyerApp as Buyer App
 
-            SellerApp->>BuyerApp: Raise complaint for policy category (issue)
-            BuyerApp->>SellerApp: Respond with processing action (on_issue)
-            BuyerApp->>SellerApp: Respond with proposed resolution (on_issue)
-            SellerApp->>BuyerApp: Accepts proposed resolution (issue)
-            BuyerApp->>SellerApp: Provides resolution (on_issue)
-            SellerApp->>BuyerApp: Rejects resolution and escalates complaint (issue)
-            BuyerApp->>SellerApp: Respond with processing action (on_issue)
-            BuyerApp->>SellerApp: Respond with proposed resolution (on_issue)
-            SellerApp->>BuyerApp: Accepts resolution (issue)
-            BuyerApp->>SellerApp: Provides resolution (on_issue)
-            SellerApp->>BuyerApp: Closes the complaint (issue)
+            SellerApp->>CARE: Raise complaint for policy category (issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Respond with processing action (on_issue)
+            CARE->>SellerApp:
+            BuyerApp->>CARE: Respond with proposed resolution (on_issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Accepts proposed resolution (issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Provides resolution (on_issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Rejects resolution and escalates complaint (issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Respond with processing action (on_issue)
+            CARE->>SellerApp:
+            BuyerApp->>CARE: Respond with proposed resolution (on_issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Accepts resolution (issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Provides resolution (on_issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Closes the complaint (issue)
+            CARE->>BuyerApp:
     references: if any
     steps:
       - summary: Seller app raises a complaint for policy category
@@ -5256,28 +5280,49 @@ x-flows:
         mermaid: |-
           sequenceDiagram
               participant BuyerApp as Buyer App
+              participant CARE
               participant SellerApp as Seller App
+              participant CARE_LSP as CARE
               participant LSP as LSP (Logistics Service Provider)
 
-              BuyerApp->>SellerApp: Raise complaint for fulfillment category (/issue)
-              BuyerApp->>SellerApp: Create issue call (/issue)
-              SellerApp->>BuyerApp: Respond with processing action (on_issue)
-              SellerApp->>LSP: Create issue call (issue)
-              LSP->>SellerApp: Respond with processing action (on_issue)
-              LSP->>SellerApp: Needs more information to analyze (on_issue)
-              SellerApp->>BuyerApp: Cascades request for more information (on_issue)
-              BuyerApp->>SellerApp: Provides relevant information (issue)
-              SellerApp->>LSP: Cascades with relevant information (issue)
-              LSP->>SellerApp: Responds with processing action (on_issue)
-              SellerApp->>BuyerApp: Cascades above processing action (on_issue)
-              LSP->>SellerApp: Responds with proposed resolution (on_issue)
-              SellerApp->>BuyerApp: Analyzes and cascades proposed response (on_issue)
-              BuyerApp->>SellerApp: Accepts resolution provided by Seller App (issue)
-              SellerApp->>LSP: Accepts resolution provided by LSP (issue)
-              LSP->>SellerApp: Provides resolution object (on_issue)
-              SellerApp->>BuyerApp: Provides resolution object (on_issue)
-              BuyerApp->>SellerApp: Closes the complaint (issue)
-              SellerApp->>BuyerApp: Closes the issue
+              BuyerApp->>CARE: Raise complaint for fulfillment category (/issue)
+              CARE->>SellerApp:
+              BuyerApp->>CARE: Create issue call (/issue)
+              CARE->>SellerApp:
+              SellerApp->>CARE: Respond with processing action (on_issue)
+              CARE->>BuyerApp:
+              SellerApp->>CARE_LSP: Create issue call (issue)
+              CARE_LSP->>LSP:
+              LSP->>CARE_LSP: Respond with processing action (on_issue)
+              CARE_LSP->>SellerApp:
+              LSP->>CARE_LSP: Needs more information to analyze (on_issue)
+              CARE_LSP->>SellerApp:
+              SellerApp->>CARE: Cascades request for more information (on_issue)
+              CARE->>BuyerApp:
+              BuyerApp->>CARE: Provides relevant information (issue)
+              CARE->>SellerApp:
+              SellerApp->>CARE_LSP: Cascades with relevant information (issue)
+              CARE_LSP->>LSP:
+              LSP->>CARE_LSP: Responds with processing action (on_issue)
+              CARE_LSP->>SellerApp:
+              SellerApp->>CARE: Cascades above processing action (on_issue)
+              CARE->>BuyerApp:
+              LSP->>CARE_LSP: Responds with proposed resolution (on_issue)
+              CARE_LSP->>SellerApp:
+              SellerApp->>CARE: Analyzes and cascades proposed response (on_issue)
+              CARE->>BuyerApp:
+              BuyerApp->>CARE: Accepts resolution provided by Seller App (issue)
+              CARE->>SellerApp:
+              SellerApp->>CARE_LSP: Accepts resolution provided by LSP (issue)
+              CARE_LSP->>LSP:
+              LSP->>CARE_LSP: Provides resolution object (on_issue)
+              CARE_LSP->>SellerApp:
+              SellerApp->>CARE: Provides resolution object (on_issue)
+              CARE->>BuyerApp:
+              BuyerApp->>CARE: Closes the complaint (issue)
+              CARE->>SellerApp:
+              SellerApp->>CARE: Closes the issue
+              CARE->>BuyerApp:
     steps:
       - summary: >-
           Buyer raises a complaint for FULFILLMENT category; buyer app creates
@@ -8007,14 +8052,21 @@ x-flows:
         mermaid: |-
           sequenceDiagram
             participant BuyerApp as Buyer App
+            participant CARE
             participant SellerApp as Seller App
 
-            BuyerApp->>SellerApp: Raise complaint for multiple items (/issue)
-            SellerApp->>BuyerApp: Respond with processing action (on_issue)
-            SellerApp->>BuyerApp: Proposes resolution for respective items (on_issue)
-            BuyerApp->>SellerApp: Accepts the resolutions provided (issue)
-            SellerApp->>BuyerApp: Resolves the complaint (on_issue)
-            BuyerApp->>SellerApp: Closes the complaint (issue)
+            BuyerApp->>CARE: Raise complaint for multiple items (/issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Respond with processing action (on_issue)
+            CARE->>BuyerApp:
+            SellerApp->>CARE: Proposes resolution for respective items (on_issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Accepts the resolutions provided (issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Resolves the complaint (on_issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Closes the complaint (issue)
+            CARE->>SellerApp:
     steps:
       - summary: >-
           Buyer raises a complaint for multiple items; buyer app creates the
@@ -8980,20 +9032,33 @@ x-flows:
         mermaid: |-
           sequenceDiagram
             participant BuyerApp as Buyer App
+            participant CARE
             participant SellerApp as Seller App
 
-            BuyerApp->>SellerApp: Raise complaint for item category (/issue)
-            SellerApp->>BuyerApp: Respond with processing action (on_issue)
-            SellerApp->>BuyerApp: Cascades request for more information (on_issue)
-            BuyerApp->>SellerApp: Provides relevant information (issue)
-            SellerApp->>BuyerApp: Cascades above processing action (on_issue)
-            SellerApp->>BuyerApp: Analyzes and cascades proposed response (on_issue)
-            BuyerApp->>SellerApp: Rejects resolution provided by Seller App (issue)
-            SellerApp->>BuyerApp: Responds with processing action (on_issue)
-            SellerApp->>BuyerApp: Responds with new proposed resolution (on_issue)
-            BuyerApp->>SellerApp: Accepts the resolution (issue)
-            SellerApp->>BuyerApp: Resolves the complainant with resolution (on_issue)
-            SellerApp->>BuyerApp: Closes the issue(issue)
+            BuyerApp->>CARE: Raise complaint for item category (/issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Respond with processing action (on_issue)
+            CARE->>BuyerApp:
+            SellerApp->>CARE: Cascades request for more information (on_issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Provides relevant information (issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Cascades above processing action (on_issue)
+            CARE->>BuyerApp:
+            SellerApp->>CARE: Analyzes and cascades proposed response (on_issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Rejects resolution provided by Seller App (issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Responds with processing action (on_issue)
+            CARE->>BuyerApp:
+            SellerApp->>CARE: Responds with new proposed resolution (on_issue)
+            CARE->>BuyerApp:
+            BuyerApp->>CARE: Accepts the resolution (issue)
+            CARE->>SellerApp:
+            SellerApp->>CARE: Resolves the complainant with resolution (on_issue)
+            CARE->>BuyerApp:
+            SellerApp->>CARE: Closes the issue(issue)
+            CARE->>BuyerApp:
     steps:
       - summary: >-
           Buyer raises a complaint for item category; buyer app creates the
@@ -10777,6 +10842,91 @@ x-flows:
                         for the ride taken so far
                     updated_at: '2025-04-03T10:00:08.000Z'
                     proposed_by: NP2
+  - summary: Flow 6 – Error Flow (Order ID Does Not Exist / Mismatched)
+    details:
+      - description: >-
+          This flow provides an illustrative example workflow of the IGM
+          framework in the retail domain where an end consumer (complainant
+          source) is raising a complaint related to an item bought with regards
+          to its quality. The seller/ seller app (respondent) analyses the
+          details shared and asks for additional information in the form of more
+          images and the invoice. The buyer only provides images and not the
+          invoice. The seller asks for the invoice again and the buyer then
+          provides the same. Once received, the seller provides two resolution
+          options to the buyer and the buyer seller selects one of the
+          resolutions. The seller then resolves the complaint with the chosen
+          resolution and the buyer then closes the complaint.</br></br> Features
+          from the use case document covered in this flow - Use case 1, 2, 3
+        mermaid: |-
+          sequenceDiagram
+            title  Buyer raising a complaint for an item
+            participant Buyer App
+            participant CARE
+            participant Seller App
+
+            Buyer App->>CARE: Raise Complaint (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Processing Action (on_issue)
+            CARE->>Buyer App:
+            Seller App->>CARE: Request More Information (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Provide Info (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Processing Action (on_issue)
+            CARE->>Buyer App:
+            Seller App->>CARE: Request More Information (Tag Missing Info) (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Provide Info (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Processing Action (on_issue)
+            CARE->>Buyer App:
+            Seller App->>CARE: Provide Resolution Options (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Accept Resolution (issue)
+            CARE->>Seller App:
+            Seller App->>CARE: Send Resolution Object (on_issue)
+            CARE->>Buyer App:
+            Buyer App->>CARE: Close Complaint (issue)
+            CARE->>Seller App:
+    references: if any
+    steps:
+      - summary: >-
+          Buyer raises a complaint for item category; buyer app creates the
+          issue call
+        api: issue
+        details:
+          - description: issue
+            mermaid: ''
+            reference: if any
+        example:
+          value: *ref_2
+      - summary: >-
+          Seller app responds with the error code as the order id does not
+          exist/mismatched
+        api: on_issue
+        details:
+          - description: on_issue
+            mermaid: ''
+        reference: if any
+        example:
+          value:
+            context:
+              domain: ONDC:RET10
+              action: on_issue
+              country: IND
+              city: std:080,
+              core_version: 1.2.0
+              bap_id: buyerNP.com
+              bap_uri: https://buyerNP.com/ondc
+              bpp_id: sellerapp.com
+              bpp_uri: https://sellerapp.com/ondc
+              transaction_id: T1
+              message_id: M1
+              timestamp: '2023-06-03T08:00:00.000Z'
+              ttl: PT30S
+            error:
+              code: IGM002
+              message: order_id does not exist/ mismatched
 x-examples:
   Flow1:
     summary: IGM implementation
@@ -10786,11 +10936,8 @@ x-examples:
       the IGM v2.0 specifications and model implementations covering enhanced
       use cases over and above the IGM MVP v1.0.0. <br> Use cases /Features
       available <a href =
-      "https://docs.google.com/document/d/1CBTOuFP4o6KqwYVPlN6H9ArUvygMjFiII-gSv4WXk4s/edit?usp=sharing">here</a>.
-      <br> Mock server steps for testing and log submission test case scenarios
-      available <a href =
-      "https://docs.google.com/document/d/1SGTCSzxNPtBvBpvtYf0I-MUxQCrYT_I-/edit?usp=sharing&ouid=100595989766867836454&rtpof=true&sd=true">here</a>
-      </br> Frequently Asked Questions are available <a href =
+      "https://docs.google.com/document/d/1CBTOuFP4o6KqwYVPlN6H9ArUvygMjFiII-gSv4WXk4s/edit?tab=t.0#heading=h.gjdgxs">here</a>.
+      <br> Frequently Asked Questions are available <a href =
       "https://docs.google.com/document/d/1-NULesI1Z6GQ9y4Z0loGEG5yfunX5u9woON-qxYH6w0/edit?tab=t.0#heading=h.xp3r32ko292b"
       target="_blank">here</a>. <br> Category Subcategory listing available <a
       href=
